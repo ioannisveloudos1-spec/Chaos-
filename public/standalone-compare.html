@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Συγκριτική Προβολή Ελληνικής Μυθολογίας & Γενεαλογίας | Ιωάννης Βελούδος</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Classical Greek Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=GFS+Didot&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .font-serif-greek { font-family: 'Cinzel', 'GFS Didot', serif; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-950 via-slate-950 to-blue-950 border-b-2 border-amber-500/80 p-4 shadow-xl">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-600 to-amber-300 p-0.5 shadow-lg flex items-center justify-center shrink-0">
+          <div class="w-full h-full bg-blue-950 rounded-full flex items-center justify-center text-amber-300 font-bold text-lg">
+            Ω
+          </div>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold font-serif-greek text-amber-300 tracking-wide">
+            ΣΥΓΚΡΙΤΙΚΗ ΠΡΟΒΟΛΗ ΓΕΝΕΑΛΟΓΙΑΣ
+          </h1>
+          <p class="text-xs text-sky-200">
+            Πανδέκτης Ελληνικής Μυθολογίας, Γραικών & Θεογονίας • Δημιουργός: <strong>ΙΩΑΝΝΗΣ ΒΕΛΟΥΔΟΣ</strong>
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-swap" class="px-3 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-800 text-amber-300 border border-amber-500/50 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-md">
+          <span>⇄ Εναλλαγή (A ↔ B)</span>
+        </button>
+        <button id="btn-random" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-md">
+          <span>🎲 Τυχαίο Ζεύγος</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-6">
+
+    <!-- Preset Pairs -->
+    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5 flex flex-col gap-2 shadow-sm">
+      <span class="text-xs font-bold text-amber-300">✨ Προτεινόμενα Αρχετυπικά Ζεύγη:</span>
+      <div id="presets-container" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <!-- Selectors -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Selector A -->
+      <div class="bg-slate-800/90 border-2 border-blue-500/60 rounded-xl p-3.5 shadow-md">
+        <label class="block text-xs font-bold text-sky-300 mb-1.5">Οντότητα A (Αριστερά):</label>
+        <select id="select-a" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white font-serif-greek focus:outline-none focus:border-amber-400"></select>
+      </div>
+
+      <!-- Selector B -->
+      <div class="bg-slate-800/90 border-2 border-amber-500/60 rounded-xl p-3.5 shadow-md">
+        <label class="block text-xs font-bold text-amber-300 mb-1.5">Οντότητα B (Δεξιά):</label>
+        <select id="select-b" class="w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white font-serif-greek focus:outline-none focus:border-amber-400"></select>
+      </div>
+    </div>
+
+    <!-- Synthesis Banner (Relationship & Common Ancestors) -->
+    <div id="synthesis-banner" class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 border-2 border-amber-500/70 rounded-xl p-4 shadow-xl"></div>
+
+    <!-- Side-by-Side Comparison Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Card A -->
+      <div id="card-a" class="bg-slate-800/90 border-2 border-blue-500/60 rounded-2xl p-5 flex flex-col gap-4 shadow-lg"></div>
+
+      <!-- Card B -->
+      <div id="card-b" class="bg-slate-800/90 border-2 border-amber-500/60 rounded-2xl p-5 flex flex-col gap-4 shadow-lg"></div>
+    </div>
+
+  </main>
+
+  <!-- Footer with Seal -->
+  <footer class="bg-slate-950 border-t-2 border-amber-500/70 py-6 px-4 text-center mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-blue-950 border border-amber-400 text-amber-300 flex items-center justify-center font-bold">
+          ✓
+        </div>
+        <div class="text-left">
+          <div class="text-sm font-serif-greek text-amber-300 font-bold">«ΕΓΩ ΕΙΜΙ Η ΡΙΖΑ» ©</div>
+          <div class="text-xs text-sky-200">Προγραμματιστής & Δημιουργός: <strong>ΙΩΑΝΝΗΣ ΒΕΛΟΥΔΟΣ</strong></div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 text-right">
+        Όλα τα πνευματικά δικαιώματα προστατεύονται © 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Data & Logic -->
+  <script>
+    const GREEK_GEMATRIA = {
+      'Α': 1, 'α': 1, 'ά': 1, 'Ά': 1, 'Β': 2, 'β': 2, 'Γ': 3, 'γ': 3, 'Δ': 4, 'δ': 4,
+      'Ε': 5, 'ε': 5, 'έ': 5, 'Έ': 5, 'Ζ': 7, 'ζ': 7, 'Η': 8, 'η': 8, 'ή': 8, 'Ή': 8,
+      'Θ': 9, 'θ': 9, 'Ι': 10, 'ι': 10, 'ί': 10, 'Ί': 10, 'Κ': 20, 'κ': 20, 'Λ': 30, 'λ': 30,
+      'Μ': 40, 'μ': 40, 'Ν': 50, 'ν': 50, 'Ξ': 60, 'ξ': 60, 'Ο': 70, 'ο': 70, 'ό': 70, 'Ό': 70,
+      'Π': 80, 'π': 80, 'Ρ': 100, 'ρ': 100, 'Σ': 200, 'σ': 200, 'ς': 200, 'Τ': 300, 'τ': 300,
+      'Υ': 400, 'υ': 400, 'ύ': 400, 'Ύ': 400, 'Φ': 500, 'φ': 500, 'Χ': 600, 'χ': 600, 'Ψ': 700, 'ψ': 700, 'Ω': 800, 'ω': 800, 'ώ': 800, 'Ώ': 800
+    };
+
+    function calculateGematria(str) {
+      let sum = 0;
+      let parts = [];
+      for (const char of str) {
+        if (GREEK_GEMATRIA[char] !== undefined) {
+          sum += GREEK_GEMATRIA[char];
+          parts.push(`${char}(${GREEK_GEMATRIA[char]})`);
+        }
+      }
+      return { sum, breakdown: parts.join(' + ') };
+    }
+
+    const MYTH_ENTITIES = [
+      {
+        id: 'chaos',
+        name: 'Χάος',
+        epithet: 'Το Άπειρο Προκοσμικό Κενό',
+        category: 'Πρωταρχικοί Θεοί',
+        generationLevel: 0,
+        parentIds: [],
+        parentsDisplay: 'Αγέννητο / Πρωταρχική Αιτία',
+        consortDisplay: 'Άνευ συντρόφου',
+        childrenIds: ['gaia', 'tartarus', 'eros', 'erebus', 'nyx'],
+        childrenDisplay: 'Γαία, Τάρταρος, Έρως, Έρεβος, Νυξ',
+        subtitle: 'Η άμορφη κοσμική άβυσσος από την οποία ξεπήδησε η πρώτη ύλη του σύμπαντος.',
+        archetype: 'Πρωταρχικό Μηδέν, Κοσμική Δυνατότητα',
+        keyAttributes: ['Άπειρο', 'Πρωταρχική Ύπαρξη', 'Κοσμογονία', 'Μήτρα του Παντός']
+      },
+      {
+        id: 'gaia',
+        name: 'Γαία',
+        epithet: 'Η Πανμήτωρ & Ευρύστερνος Βάση του Κόσμου',
+        category: 'Πρωταρχικοί Θεοί',
+        generationLevel: 1,
+        parentIds: ['chaos'],
+        parentsDisplay: 'Χάος',
+        consortDisplay: 'Ουρανός, Πόντος, Τάρταρος',
+        childrenIds: ['uranus', 'cronus', 'oceanus', 'rhea'],
+        childrenDisplay: 'Ουρανός, Τιτάνες, Κύκλωπες, Εκατόγχειρες',
+        subtitle: 'Η προσωποποίηση της Γης και η αιώνια γεννήτρα των θεϊκών και φυσικών όντων.',
+        archetype: 'Μεγάλη Μητέρα, Υλική Υπόσταση',
+        keyAttributes: ['Γονιμότητα', 'Πανμήτωρ', 'Σταθερότητα', 'Μυστήρια']
+      },
+      {
+        id: 'uranus',
+        name: 'Ουρανός',
+        epithet: 'Ο Αστερόεις Κοσμικός Θόλος',
+        category: 'Πρωταρχικοί Θεοί',
+        generationLevel: 1,
+        parentIds: ['gaia'],
+        parentsDisplay: 'Γαία (παρθενογένεση)',
+        consortDisplay: 'Γαία',
+        childrenIds: ['cronus', 'oceanus', 'rhea'],
+        childrenDisplay: 'Τιτάνες (Κρόνος, Ωκεανός κ.ά.), Κύκλωπες',
+        subtitle: 'Ο πρώτος ηγεμόνας του Σύμπαντος, ο οποίος κάλυπτε τη Γαία από παντού.',
+        archetype: 'Κοσμικός Πατήρ, Αιθέριο Πνεύμα',
+        keyAttributes: ['Ουράνιος Θόλος', 'Κοσμική Εξουσία', 'Αιθέρας']
+      },
+      {
+        id: 'cronus',
+        name: 'Κρόνος',
+        epithet: 'Ο Αγκυλομήτης & Άναξ του Χρυσού Αιώνος',
+        category: 'Τιτάνες',
+        generationLevel: 2,
+        parentIds: ['uranus', 'gaia'],
+        parentsDisplay: 'Ουρανός & Γαία',
+        consortDisplay: 'Ρέα',
+        childrenIds: ['zeus', 'poseidon', 'hades', 'hera', 'hestia', 'demeter'],
+        childrenDisplay: 'Εστία, Δήμητρα, Ήρα, Άδης, Ποσειδών, Ζευς',
+        subtitle: 'Ο νεότερος των Τιτάνων που καθαίρεσε τον Ουρανό και βασίλευσε στον Χρυσό Αιώνα.',
+        archetype: 'Χρόνος, Κοσμικός Κύκλος',
+        keyAttributes: ['Χρυσός Αιών', 'Χρόνος', 'Δρεπάνι', 'Κοσμική Διαδοχή']
+      },
+      {
+        id: 'prometheus',
+        name: 'Προμηθεύς',
+        epithet: 'Ο Πυρφόρος & Ευεργέτης των Ανθρώπων',
+        category: 'Προμηθεϊκή Γενεά',
+        generationLevel: 3,
+        parentIds: ['iapetus', 'clymene'],
+        parentsDisplay: 'Ιαπετός & Κλυμένη (ή Θέμις)',
+        consortDisplay: 'Προνόη / Κλυμένη / Ησιόνη',
+        childrenIds: ['deucalion'],
+        childrenDisplay: 'Δευκαλίων',
+        subtitle: 'Ο Τιτάνας που προσέφερε το θείο Πυρ, τη νόηση, τις τέχνες και την ελευθερία στην ανθρωπότητα.',
+        archetype: 'Φωτοδότης Νους, Ανθρωπόφιλο Πνεύμα',
+        keyAttributes: ['Θείο Πυρ', 'Πρόνοια', 'Ελευθερία', 'Τέχνες & Επιστήμες', 'Ανθρωπισμός']
+      },
+      {
+        id: 'zeus',
+        name: 'Ζευς',
+        epithet: 'Ο Ύπατος, Νεφεληγερέτης & Πατήρ Θεών τε και Ανθρώπων',
+        category: 'Ολύμπιοι Θεοί',
+        generationLevel: 3,
+        parentIds: ['cronus', 'rhea'],
+        parentsDisplay: 'Κρόνος & Ρέα',
+        consortDisplay: 'Ήρα (κύρια), Μήτις, Θέμις, Λητώ κ.ά.',
+        childrenIds: ['athena', 'apollo', 'artemis', 'ares', 'hephaestus', 'hermes', 'dionysus', 'graecus', 'helen'],
+        childrenDisplay: 'Αθηνά, Απόλλων, Άρτεμις, Άρης, Ερμής, Διόνυσος, Γραικός, Ελένη κ.ά.',
+        subtitle: 'Ο ανώτατος κυβερνήτης του Ολύμπου, εγγυητής της κοσμικής τάξης και του δικαίου.',
+        archetype: 'Βασιλεύς, Ουράνια Κυριαρχία',
+        keyAttributes: ['Κεραυνός', 'Δικαιοσύνη', 'Κοσμική Τάξη', 'Ουράνιο Κράτος']
+      },
+      {
+        id: 'deucalion',
+        name: 'Δευκαλίων',
+        epithet: 'Ο Δίκαιος Αναγεννητής του Ανθρωπίνου Γένους',
+        category: 'Προμηθεϊκή Γενεά',
+        generationLevel: 4,
+        parentIds: ['prometheus', 'pronoe'],
+        parentsDisplay: 'Προμηθεύς & Προνόη',
+        consortDisplay: 'Πύρρα',
+        childrenIds: ['hellen', 'amphictyon', 'protogeneia', 'graecus'],
+        childrenDisplay: 'Έλλην, Αμφικτύων, Πρωτογένεια (και εκ Διός Γραικός)',
+        subtitle: 'Ο επιζών του Κατακλυσμού που αναδημιούργησε τους ανθρώπους ρίχνοντας τους λίθους της Γης.',
+        archetype: 'Δίκαιος Πατριάρχης, Αναγέννηση',
+        keyAttributes: ['Αναγέννηση', 'Κατακλυσμός', 'Δικαιοσύνη', 'Λίθοι της Γης']
+      },
+      {
+        id: 'hellen',
+        name: 'Έλλην',
+        epithet: 'Ο Μεγάλος Επώνυμος Γενάρχης όλων των Ελλήνων',
+        category: 'Γενάρχες Γένους',
+        generationLevel: 5,
+        parentIds: ['deucalion', 'pyrrho'],
+        parentsDisplay: 'Δευκαλίων & Πύρρα (ή Ζευς)',
+        consortDisplay: 'Νύμφη Ορσηΐς',
+        childrenIds: ['aeolus', 'dorus', 'xuthus'],
+        childrenDisplay: 'Αίολος, Δώρος, Ξούθος (πατέρας Ίωνος & Αχαιού)',
+        subtitle: 'Ο μυθικός πρόγονος από τον οποίο έλαβαν το όνομά τους οι Έλληνες και οι κύριες φυλές.',
+        archetype: 'Εθνάρχης, Πολιτισμική Ενότητα',
+        keyAttributes: ['Γενάρχης Ελλήνων', 'Εθνική Συνείδηση', 'Φυλετική Ενότητα']
+      },
+      {
+        id: 'graecus',
+        name: 'Γραικός',
+        epithet: 'Ο Αρχέγονος Επώνυμος των Γραικών',
+        category: 'Γενάρχες Γένους',
+        generationLevel: 5,
+        parentIds: ['zeus', 'pandora_daughter'],
+        parentsDisplay: 'Ζευς & Πανδώρα (κόρη Δευκαλίωνος)',
+        consortDisplay: 'Άγνωστη',
+        childrenIds: [],
+        childrenDisplay: 'Γραικοί (οι αρχαιότεροι κάτοικοι της Δωδώνης και Ηπείρου)',
+        subtitle: 'Ο αρχαιότερος γενάρχης κατά τον Ησίοδο και Αριστοτέλη που έδωσε το όνομα Γραικοί.',
+        archetype: 'Αρχέγονος Εθνάρχης',
+        keyAttributes: ['Αρχέγονο Όνομα', 'Δωδώνη', 'Ησίοδος & Αριστοτέλης']
+      },
+      {
+        id: 'ion',
+        name: 'Ίων',
+        epithet: 'Ο Ευγενής Γενάρχης των Ιώνων & Αθηναίων',
+        category: 'Ελληνικά Φύλα',
+        generationLevel: 7,
+        parentIds: ['apollo', 'creusa'],
+        parentsDisplay: 'Απόλλων (ή Ξούθος) & Κρέουσα',
+        consortDisplay: 'Ελίκη',
+        childrenIds: [],
+        childrenDisplay: 'Ίωνες (Αττική, Ιωνία, Κυκλάδες)',
+        subtitle: 'Ο επώνυμος ήρωας των Ιώνων, σύμβολο του φωτός, της φιλοσοφίας και της δημοκρατίας.',
+        archetype: 'Φιλοσοφικός Νους, Δημοκρατία',
+        keyAttributes: ['Ιωνικό Πνεύμα', 'Απόλλων', 'Δημοκρατία', 'Τέχνες']
+      },
+      {
+        id: 'dorus',
+        name: 'Δώρος',
+        epithet: 'Ο Ρωμαλέος Γενάρχης των Δωριέων',
+        category: 'Ελληνικά Φύλα',
+        generationLevel: 6,
+        parentIds: ['hellen', 'orseis'],
+        parentsDisplay: 'Έλλην & Ορσηΐς',
+        consortDisplay: 'Άγνωστη',
+        childrenIds: [],
+        childrenDisplay: 'Δωριείς (Σπάρτη, Πελοπόννησος, Κρήτη, Δωρίδα)',
+        subtitle: 'Ο επώνυμος ήρωας του αυστηρού, πειθαρχημένου και ανδρείου Δωρικού φύλου.',
+        archetype: 'Πολεμική Αρετή, Δωρική Λιτότητα',
+        keyAttributes: ['Δωρικό Ήθος', 'Πειθαρχία', 'Ανδρεία', 'Σπάρτη']
+      },
+      {
+        id: 'theotokos_maria',
+        name: 'Παναγία Μαρία',
+        epithet: 'Η Πλατυτέρα των Ουρανών & Θεομήτωρ (Έφεσος)',
+        category: 'Ιερά Σοφία',
+        generationLevel: 7,
+        parentIds: ['ioachim', 'anna'],
+        parentsDisplay: 'Ιωακείμ & Άννα',
+        consortDisplay: 'Ιωσήφ (Μνήστωρ) / Πνεύμα Άγιον',
+        childrenIds: ['jesus_logos'],
+        childrenDisplay: 'Ιησούς Χριστός (Ο Λόγος)',
+        subtitle: 'Η υπέρτατη έκφραση της Θηλυκής Θείας Αρχής στην Έφεσο, συνέχεια των αρχαίων μυστηρίων.',
+        archetype: 'Μήτηρ της Ζωής, Πλατυτέρα των Ουρανών',
+        keyAttributes: ['Θεομήτωρ', 'Έφεσος', 'Αγνότητα', 'Μεσίτρια', 'Αιώνια Μήτρα']
+      },
+      {
+        id: 'jesus_logos',
+        name: 'Ιησούς (Ο Λόγος)',
+        epithet: 'Το Φως το Αληθινόν & Ο Τριπλούς Λόγος',
+        category: 'Ιερά Σοφία',
+        generationLevel: 7,
+        parentIds: ['theotokos_maria'],
+        parentsDisplay: 'Πνεύμα Άγιον & Μαρία Θεοτόκος',
+        consortDisplay: 'Η Εκκλησία (Μυστικό Σώμα)',
+        childrenIds: [],
+        childrenDisplay: 'Η Πνευματική Αναγέννηση',
+        subtitle: 'Ο ενσαρκωμένος Λόγος του Θεού, η πλήρωση της αρχαιοελληνικής φιλοσοφίας και του Λόγου.',
+        archetype: 'Ο Λόγος, Το Φως του Κόσμου',
+        keyAttributes: ['Λόγος', 'Αγάπη', 'Ανάσταση', 'Σοφία', 'Φως']
+      }
+    ];
+
+    const PRESETS = [
+      { title: 'Ζευς vs Προμηθεύς', a: 'zeus', b: 'prometheus' },
+      { title: 'Έλλην vs Γραικός', a: 'hellen', b: 'graecus' },
+      { title: 'Ίων vs Δώρος', a: 'ion', b: 'dorus' },
+      { title: 'Κρόνος vs Ζευς', a: 'cronus', b: 'zeus' },
+      { title: 'Χάος vs Γαία', a: 'chaos', b: 'gaia' }
+    ];
+
+    const selectA = document.getElementById('select-a');
+    const selectB = document.getElementById('select-b');
+    const presetsContainer = document.getElementById('presets-container');
+    const synthesisBanner = document.getElementById('synthesis-banner');
+    const cardA = document.getElementById('card-a');
+    const cardB = document.getElementById('card-b');
+    const btnSwap = document.getElementById('btn-swap');
+    const btnRandom = document.getElementById('btn-random');
+
+    // Populate dropdowns
+    function populateDropdowns() {
+      selectA.innerHTML = '';
+      selectB.innerHTML = '';
+      MYTH_ENTITIES.forEach(e => {
+        const optA = document.createElement('option');
+        optA.value = e.id;
+        optA.textContent = `${e.name} (${e.category} - Γ#${e.generationLevel})`;
+        selectA.appendChild(optA);
+
+        const optB = document.createElement('option');
+        optB.value = e.id;
+        optB.textContent = `${e.name} (${e.category} - Γ#${e.generationLevel})`;
+        selectB.appendChild(optB);
+      });
+      selectA.value = 'hellen';
+      selectB.value = 'graecus';
+    }
+
+    // Render Presets
+    function renderPresets() {
+      presetsContainer.innerHTML = '';
+      PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-sky-200 border border-slate-600 text-xs font-serif-greek font-bold transition-all';
+        btn.textContent = p.title;
+        btn.onclick = () => {
+          selectA.value = p.a;
+          selectB.value = p.b;
+          updateComparison();
+        };
+        presetsContainer.appendChild(btn);
+      });
+    }
+
+    function renderCard(entity, container, borderColor) {
+      const gem = calculateGematria(entity.name);
+      container.innerHTML = `
+        <div class="border-b border-slate-700 pb-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-900 text-white uppercase">${entity.category}</span>
+            <span class="text-xs text-amber-400 font-bold">Γενιά #${entity.generationLevel}</span>
+          </div>
+          <h2 class="text-2xl font-bold font-serif-greek text-amber-300 mt-1">${entity.name}</h2>
+          <p class="text-xs text-sky-200 italic">${entity.epithet}</p>
+        </div>
+
+        <p class="text-xs text-slate-300 bg-slate-900/80 p-2.5 rounded-xl border border-slate-700 leading-relaxed">
+          ${entity.subtitle}
+        </p>
+
+        <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700 flex flex-col gap-1 text-xs">
+          <h4 class="text-amber-400 font-bold uppercase text-[11px]">Γενεαλογική Ταυτότητα:</h4>
+          <div><strong class="text-slate-400">Γονείς:</strong> ${entity.parentsDisplay}</div>
+          <div><strong class="text-slate-400">Σύζυγος:</strong> ${entity.consortDisplay}</div>
+          <div><strong class="text-slate-400">Απόγονοι:</strong> ${entity.childrenDisplay}</div>
+        </div>
+
+        <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700 flex flex-col gap-1.5 text-xs">
+          <h4 class="text-amber-400 font-bold uppercase text-[11px]">Αρχέτυπο & Ιδιότητες:</h4>
+          <p class="text-slate-300"><strong class="text-slate-400">Αρχέτυπο:</strong> ${entity.archetype}</p>
+          <div class="flex flex-wrap gap-1 mt-1">
+            ${entity.keyAttributes.map(a => `<span class="px-2 py-0.5 rounded bg-slate-800 text-sky-200 border border-slate-700 text-[10.5px]">${a}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="bg-blue-950 p-3 rounded-xl border border-blue-900 flex items-center justify-between text-xs">
+          <span class="text-amber-300 font-bold font-serif-greek">Λεξάριθμος (Ισοψηφία):</span>
+          <span class="text-base font-bold font-mono text-yellow-300">${gem.sum}</span>
+        </div>
+      `;
+    }
+
+    function updateComparison() {
+      const idA = selectA.value;
+      const idB = selectB.value;
+      const entityA = MYTH_ENTITIES.find(e => e.id === idA) || MYTH_ENTITIES[0];
+      const entityB = MYTH_ENTITIES.find(e => e.id === idB) || MYTH_ENTITIES[1];
+
+      // Render cards
+      renderCard(entityA, cardA, 'blue');
+      renderCard(entityB, cardB, 'amber');
+
+      // Shared attributes
+      const sharedAttrs = entityA.keyAttributes.filter(a =>
+        entityB.keyAttributes.some(b => b.toLowerCase().trim() === a.toLowerCase().trim())
+      );
+
+      const genDiff = Math.abs(entityA.generationLevel - entityB.generationLevel);
+
+      synthesisBanner.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-700 pb-2 mb-2">
+          <span class="font-bold font-serif-greek text-amber-300 text-sm">
+            ⚖ Γενεαλογική Συσχέτιση (${entityA.name} ↔ ${entityB.name})
+          </span>
+          <span class="text-xs px-2 py-0.5 rounded bg-blue-900 text-sky-200 border border-blue-700">
+            Χάσμα Γενεών: ΔG = ${genDiff}
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div>
+            <strong class="text-slate-400">Κοινές Ιδιότητες:</strong>
+            <div class="flex flex-wrap gap-1 mt-1">
+              ${sharedAttrs.length > 0
+                ? sharedAttrs.map(a => `<span class="px-2 py-0.5 rounded bg-amber-900/60 text-amber-200 border border-amber-600 text-[11px]">${a}</span>`).join('')
+                : '<span class="text-slate-500 italic">Διακριτές θεματικές ιδιότητες</span>'
+              }
+            </div>
+          </div>
+          <div>
+            <strong class="text-slate-400">Λεξαριθμική Συσχέτιση:</strong>
+            <p class="text-sky-200 mt-1">
+              ${entityA.name} (${calculateGematria(entityA.name).sum}) vs ${entityB.name} (${calculateGematria(entityB.name).sum})
+              | Διαφορά: ΔL = <strong>${Math.abs(calculateGematria(entityA.name).sum - calculateGematria(entityB.name).sum)}</strong>
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    selectA.onchange = updateComparison;
+    selectB.onchange = updateComparison;
+
+    btnSwap.onclick = () => {
+      const temp = selectA.value;
+      selectA.value = selectB.value;
+      selectB.value = temp;
+      updateComparison();
+    };
+
+    btnRandom.onclick = () => {
+      const len = MYTH_ENTITIES.length;
+      const idxA = Math.floor(Math.random() * len);
+      let idxB = Math.floor(Math.random() * len);
+      if (idxB === idxA) idxB = (idxA + 1) % len;
+      selectA.value = MYTH_ENTITIES[idxA].id;
+      selectB.value = MYTH_ENTITIES[idxB].id;
+      updateComparison();
+    };
+
+    // Initialize
+    populateDropdowns();
+    renderPresets();
+    updateComparison();
+  </script>
+</body>
+</html>

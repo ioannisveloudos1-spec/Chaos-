@@ -1,0 +1,6 @@
+{
+  "name": "Γενεαλογικό Δέντρο του Έλληνα & των Θεών",
+  "description": "«ΕΓΩ ΕΙΜΙ Η ΡΙΖΑ» — Διαδραστικό γενεαλογικό δέντρο Ελλήνων, Γραικών & Θεών. Προγραμματιστής: ΙΩΑΝΝΗΣ ΒΕΛΟΥΔΟΣ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
